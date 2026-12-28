@@ -51,6 +51,11 @@ impl CanalInstance {
         config: InstanceConfig,
         connectors: Vec<Arc<dyn SinkConnector>>,
     ) -> CanalResult<Self> {
+        if config.store_buffer_size == 0 {
+            return Err(CanalError::Config(
+                "store_buffer_size must be greater than 0".into(),
+            ));
+        }
         let store = Arc::new(MemoryEventStore::new(config.store_buffer_size));
         let filter = EventFilter::with_blacklist(&config.filter.pattern, &config.filter.black_list)
             .map_err(|e| {
@@ -352,6 +357,14 @@ mod tests {
         manager.register(CanalInstance::new(make_config("dup"), vec![]).unwrap());
         manager.register(CanalInstance::new(make_config("dup"), vec![]).unwrap());
         assert_eq!(manager.list().len(), 1);
+    }
+
+    #[test]
+    fn test_zero_store_buffer_size_returns_config_error() {
+        let mut config = make_config("zero-buffer");
+        config.store_buffer_size = 0;
+        let result = CanalInstance::new(config, vec![]);
+        assert!(matches!(result, Err(CanalError::Config(_))));
     }
 
     #[tokio::test]

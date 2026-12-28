@@ -77,12 +77,28 @@ pub(crate) fn mysql_value_to_string(v: &MySqlValue) -> String {
         MySqlValue::Set(n) => n.to_string(),
         MySqlValue::Year(n) => n.to_string(),
         MySqlValue::Date(d) => format!("{:04}-{:02}-{:02}", d.year, d.month, d.day),
-        MySqlValue::Time(t) => format!("{:02}:{:02}:{:02}", t.hour, t.minute, t.second),
+        MySqlValue::Time(t) => {
+            if t.millis == 0 {
+                format!("{:02}:{:02}:{:02}", t.hour, t.minute, t.second)
+            } else {
+                format!(
+                    "{:02}:{:02}:{:02}.{:03}",
+                    t.hour, t.minute, t.second, t.millis
+                )
+            }
+        }
         MySqlValue::DateTime(dt) => {
-            format!(
-                "{:04}-{:02}-{:02} {:02}:{:02}:{:02}",
-                dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second
-            )
+            if dt.millis == 0 {
+                format!(
+                    "{:04}-{:02}-{:02} {:02}:{:02}:{:02}",
+                    dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second
+                )
+            } else {
+                format!(
+                    "{:04}-{:02}-{:02} {:02}:{:02}:{:02}.{:03}",
+                    dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second, dt.millis
+                )
+            }
         }
         MySqlValue::Timestamp(ts) => ts.to_string(),
     }
@@ -229,6 +245,27 @@ mod tests {
         assert_eq!(
             mysql_value_to_string(&MySqlValue::Timestamp(1_700_000_000)),
             "1700000000"
+        );
+        assert_eq!(
+            mysql_value_to_string(&MySqlValue::Time(Time {
+                hour: 10,
+                minute: 30,
+                second: 59,
+                millis: 123
+            })),
+            "10:30:59.123"
+        );
+        assert_eq!(
+            mysql_value_to_string(&MySqlValue::DateTime(DateTime {
+                year: 2024,
+                month: 12,
+                day: 31,
+                hour: 23,
+                minute: 59,
+                second: 58,
+                millis: 7
+            })),
+            "2024-12-31 23:59:58.007"
         );
     }
 

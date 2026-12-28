@@ -105,7 +105,7 @@
   <rect x="40" y="518" width="1160" height="290" rx="16" fill="#FCFDFF" stroke="#DCE3EC" stroke-width="1.6"/>
   <rect x="40" y="518" width="4" height="290" rx="2" fill="#6D3FC4" stroke="none" stroke-width="1.5"/>
   <text x="70" y="550" font-family="'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="14.5" font-weight="700" fill="#6D3FC4" text-anchor="start">③ 进程生命周期</text>
-  <text x="270" y="550" font-family="'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">canal-cli · canal server --config canal.yaml</text>
+  <text x="270" y="550" font-family="'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">canal-cli · canal-rust server --config canal.yaml</text>
   <rect x="70" y="589" width="64" height="24" rx="8" fill="#F4F0FD" stroke="#D0C2F4" stroke-width="1.4"/>
   <text x="102" y="605" font-family="'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',sans-serif" font-size="11.5" font-weight="700" fill="#6D3FC4" text-anchor="middle">启动</text>
   <rect x="70" y="699" width="64" height="24" rx="8" fill="#FFF3EA" stroke="#F5C4A2" stroke-width="1.4"/>

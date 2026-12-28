@@ -150,13 +150,18 @@ fn check_metrics_auth(headers: &HeaderMap, expected: &Option<String>) -> bool {
                 .and_then(|v| v.to_str().ok())
                 .unwrap_or("");
             let expected_bearer = format!("Bearer {}", token);
-            // Constant-time comparison
+            // Constant-time comparison (length included) against both forms
             let a = auth.as_bytes();
-            let b = expected_bearer.as_bytes();
-            let t = token.as_bytes();
-            (a.len() == b.len() && a.iter().zip(b.iter()).fold(0, |acc, (x, y)| acc | (x ^ y)) == 0)
-                || (a.len() == t.len()
-                    && a.iter().zip(t.iter()).fold(0, |acc, (x, y)| acc | (x ^ y)) == 0)
+            let matches = |expected: &[u8]| {
+                let mut diff = a.len() ^ expected.len();
+                for i in 0..a.len().max(expected.len()) {
+                    let x = a.get(i).copied().unwrap_or(0);
+                    let y = expected.get(i).copied().unwrap_or(0);
+                    diff |= (x ^ y) as usize;
+                }
+                diff == 0
+            };
+            matches(expected_bearer.as_bytes()) || matches(token.as_bytes())
         }
     }
 }

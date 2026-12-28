@@ -230,7 +230,7 @@ checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 
 [[package]]
 name = "canal-admin"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "axum",
  "canal-common",
@@ -242,7 +242,7 @@ dependencies = [
 
 [[package]]
 name = "canal-binlog"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "async-trait",
  "canal-common",
@@ -255,7 +255,7 @@ dependencies = [
 
 [[package]]
 name = "canal-cli"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "anyhow",
  "canal-admin",
@@ -274,7 +274,7 @@ dependencies = [
 
 [[package]]
 name = "canal-client"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "canal-common",
  "canal-proto",
@@ -285,7 +285,7 @@ dependencies = [
 
 [[package]]
 name = "canal-common"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "async-trait",
  "regex",
@@ -298,7 +298,7 @@ dependencies = [
 
 [[package]]
 name = "canal-connector"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "async-trait",
  "canal-common",
@@ -313,7 +313,7 @@ dependencies = [
 
 [[package]]
 name = "canal-filter"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "canal-common",
  "regex",
@@ -322,7 +322,7 @@ dependencies = [
 
 [[package]]
 name = "canal-instance"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "async-trait",
  "canal-common",
@@ -336,7 +336,7 @@ dependencies = [
 
 [[package]]
 name = "canal-meta"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "canal-common",
  "chrono",
@@ -347,7 +347,7 @@ dependencies = [
 
 [[package]]
 name = "canal-prometheus"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "axum",
  "metrics",
@@ -358,7 +358,7 @@ dependencies = [
 
 [[package]]
 name = "canal-proto"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "prost",
  "prost-build",
@@ -366,7 +366,7 @@ dependencies = [
 
 [[package]]
 name = "canal-server"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "bytes",
  "canal-common",
@@ -384,7 +384,7 @@ dependencies = [
 
 [[package]]
 name = "canal-sink"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "async-trait",
  "canal-common",
@@ -397,7 +397,7 @@ dependencies = [
 
 [[package]]
 name = "canal-store"
-version = "2.2.1"
+version = "2.2.2"
 dependencies = [
  "async-trait",
  "canal-common",
@@ -590,7 +590,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1013,15 +1013,15 @@ checksum = "bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe"
 
 [[package]]
 name = "libc"
-version = "0.2.189"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "libz-sys"
-version = "1.1.31"
+version = "1.1.33"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff20308ecabd635a2dc1dd5834a86c462cca20efba1d5d3ddab1f8aea3455cb2"
+checksum = "fee3f59f4321dab0c78d828942e7aa09d0bd8ad6e78a501977e6bf3d02938045"
 dependencies = [
  "cc",
  "libc",
@@ -1299,9 +1299,9 @@ dependencies = [
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pkg-config"
@@ -1524,15 +1524,15 @@ checksum = "08d43f7aa6b08d49f382cde6a7982047c3426db949b1424bc4b7ec9ae12c6ce2"
 
 [[package]]
 name = "rustix"
-version = "1.1.4"
+version = "1.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
+checksum = "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
 dependencies = [
  "bitflags",
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1635,9 +1635,9 @@ dependencies = [
 
 [[package]]
 name = "serde"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
 dependencies = [
  "serde_core",
  "serde_derive",
@@ -1645,18 +1645,18 @@ dependencies = [
 
 [[package]]
 name = "serde_core"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
 dependencies = [
  "serde_derive",
 ]
 
 [[package]]
 name = "serde_derive"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1665,9 +1665,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.151"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
@@ -1837,7 +1837,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]

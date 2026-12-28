@@ -84,8 +84,12 @@ impl CanalClient {
         Ok(())
     }
 
-    /// Subscribe to binlog events starting from the given position.
+    /// Subscribe to binlog events.
+    ///
     /// Returns a stream that yields CanalEvent batches as they arrive.
+    /// `_position` is accepted for API compatibility and ignored: the Canal
+    /// `Sub` message has no position field, so the server decides where the
+    /// subscription starts.
     pub async fn subscribe(
         &mut self,
         _position: Option<LogPosition>,
@@ -95,7 +99,7 @@ impl CanalClient {
             .take()
             .ok_or_else(|| canal_common::CanalError::Internal("not connected".into()))?;
 
-        // Send Sub with optional start position
+        // Send Sub
         let sub = Sub {
             destination: self.destination.clone(),
             client_id: self.client_id.to_string(),
@@ -114,6 +118,11 @@ impl CanalClient {
             return Err(canal_common::CanalError::Protocol(
                 "expected Ack after Sub".into(),
             ));
+        }
+        let sub_ack = Ack::decode(&ack_packet.body[..])
+            .map_err(|e| canal_common::CanalError::Protocol(format!("decode Ack: {}", e)))?;
+        if !sub_ack.error_message.is_empty() {
+            return Err(canal_common::CanalError::Protocol(sub_ack.error_message));
         }
 
         let (tx, rx) = mpsc::channel(1024);
@@ -200,7 +209,24 @@ impl CanalClient {
                         continue;
                     }
                     Ok(PacketType::Ack) => {
-                        debug!("Client {} received terminal Ack", client_id);
+                        match Ack::decode(&resp.body[..]) {
+                            Ok(ack) if !ack.error_message.is_empty() => {
+                                let _ = tx
+                                    .send(Err(canal_common::CanalError::Protocol(
+                                        ack.error_message,
+                                    )))
+                                    .await;
+                            }
+                            Ok(_) => debug!("Client {} received terminal Ack", client_id),
+                            Err(e) => {
+                                let _ = tx
+                                    .send(Err(canal_common::CanalError::Protocol(format!(
+                                        "decode Ack: {}",
+                                        e
+                                    ))))
+                                    .await;
+                            }
+                        }
                         break;
                     }
                     _ => {

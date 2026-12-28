@@ -52,9 +52,9 @@ Canal Rust 模拟 MySQL slave 的交互协议，向 MySQL master 发送 dump 请
 | 位置 | 形式 |
 |------|------|
 | `crates/canal-common/src/pet.rs` | 唯一真源：`PET_NAME` · `CANAL_CRAB`（ASCII）· `PET_SVG`（嵌入的矢量原图）· `banner()` |
-| `canal --help` | 欢迎信息中打印 ASCII 版小运 |
-| `canal pet` | 独立子命令，打印小运并告诉你它都在哪 |
-| `canal server` 启动 | 日志里报到一行 |
+| `canal-rust --help` | 欢迎信息中打印 ASCII 版小运 |
+| `canal-rust pet` | 独立子命令，打印小运并告诉你它都在哪 |
+| `canal-rust server` 启动 | 日志里报到一行 |
 | Admin API `GET /` | 浏览器打开管理端口就能看到小运 + 版本 / 运行时长 / 实例数 |
 | Admin API `GET /pet.svg` | 直接返回矢量原图（`image/svg+xml`） |
 
@@ -335,7 +335,7 @@ canal-rust/
 │   │   └── src/lib.rs
 │   ├── canal-prometheus/           # Prometheus metrics 端点
 │   │   └── src/metrics_server.rs
-│   └── canal-cli/                  # 命令行入口（server / dump）
+│   └── canal-cli/                  # 命令行入口（server / dump / pet）
 │       └── src/ {main, lib}.rs     # lib.rs 含 CLI 定义、配置加载与项目宠物
 ├── docs/
 │   ├── assets/                     # 图片资源
@@ -356,11 +356,11 @@ canal-rust/
 | 指标 | 数值 |
 |------|------|
 | Crates | 14 |
-| Rust 源码行数 | ~8,400 |
-| 测试代码行数 | ~3,900 |
-| 单元/集成测试 | 390（全部通过） |
+| Rust 源码行数 | ~7,700 |
+| 测试代码行数 | ~5,100 |
+| 单元/集成测试 | 396（全部通过） |
 | Protobuf 定义 | 2 |
-| 版本 | v2.2.1 |
+| 版本 | v2.2.2 |
 | Clippy 警告 | 0 |
 | 许可协议 | Apache-2.0 |
 

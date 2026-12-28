@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>版本日志 · Canal Rust</title>
-  <meta name="description" content="Canal Rust 版本日志：从 v1.0.0 第一期到 v2.2.1 官网、安全加固与清理，记录每个版本的变更与修复。">
+  <meta name="description" content="Canal Rust 版本日志：从 v1.0.0 第一期到 v2.2.2 安全依赖更新与修复，记录每个版本的变更与修复。">
   <meta name="theme-color" content="#f3ecdf">
   <meta name="author" content="艾瑞可erik">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Canal Rust">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="版本日志 · Canal Rust">
-  <meta property="og:description" content="Canal Rust 版本日志：从 v1.0.0 第一期到 v2.2.1 官网、安全加固与清理，记录每个版本的变更与修复。">
+  <meta property="og:description" content="Canal Rust 版本日志：从 v1.0.0 第一期到 v2.2.2 安全依赖更新与修复，记录每个版本的变更与修复。">
   <meta property="og:url" content="https://package.erik.xyz/canal/changelog.html">
   <meta property="og:image" content="https://package.erik.xyz/canal/assets/img/og-canal-rust.png">
   <meta property="og:image:type" content="image/png">
@@ -27,7 +27,7 @@
   <meta property="og:image:alt" content="Canal Rust — 小运守在数据运河的闸口">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="版本日志 · Canal Rust">
-  <meta name="twitter:description" content="Canal Rust 版本日志：从 v1.0.0 第一期到 v2.2.1 官网、安全加固与清理，记录每个版本的变更与修复。">
+  <meta name="twitter:description" content="Canal Rust 版本日志：从 v1.0.0 第一期到 v2.2.2 安全依赖更新与修复，记录每个版本的变更与修复。">
   <meta name="twitter:image" content="https://package.erik.xyz/canal/assets/img/og-canal-rust.png">
   <script>
     (function () {
@@ -48,7 +48,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "版本日志 · Canal Rust",
-  "description": "Canal Rust 版本日志：从 v1.0.0 第一期到 v2.2.1 官网、安全加固与清理，记录每个版本的变更与修复。",
+  "description": "Canal Rust 版本日志：从 v1.0.0 第一期到 v2.2.2 安全依赖更新与修复，记录每个版本的变更与修复。",
   "url": "https://package.erik.xyz/canal/changelog.html",
   "inLanguage": "zh-CN",
   "isPartOf": {
@@ -79,7 +79,7 @@
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="Canal Rust 首页">
         <span class="brand-mark"><img src="assets/img/pet-top.svg" alt="" width="40" height="40"></span>
-        <span><span class="brand-name">CANAL RUST</span><span class="brand-sub">数据运河 · v2.2.1</span></span>
+        <span><span class="brand-name">CANAL RUST</span><span class="brand-sub">数据运河 · v2.2.2</span></span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
@@ -107,10 +107,10 @@
         <h1>每一次推进，<br>都留在运河里。</h1>
         <p class="lede">
           版本号来自 <code>Cargo.toml</code> 的 <code>[workspace.package]</code>；标签由 CI 在版本变化时创建。
-          从 v1.0.0 到 v2.2.1，这里记录每次推进与修复。
+          从 v1.0.0 到 v2.2.2，这里记录每次推进与修复。
         </p>
         <div class="page-hero-meta">
-          <span>v2.2.1 current</span><span>28 tags + main</span><span>2026-07-30 → 2026-11-05</span><span>Apache-2.0</span>
+          <span>v2.2.2 current</span><span>29 tags + main</span><span>2026-07-30 → 2026-12-29</span><span>Apache-2.0</span>
         </div>
       </div>
     </section>
@@ -120,9 +120,28 @@
         <div class="release-list">
           <article class="release-entry is-current reveal">
             <div class="release-side">
+              <span class="release-version">v2.2.2</span>
+              <time class="release-date" datetime="2026-12-29">2026-12-29</time>
+              <span class="tag tag-rust">current</span>
+              <img class="release-pet" src="assets/img/pet-cute-top.svg" alt="小运 · 卖萌" width="46" height="46" loading="lazy">
+            </div>
+            <div class="release-body">
+              <h3>安全依赖更新与缺陷修复</h3>
+              <ul>
+                <li>修复 4 项依赖安全漏洞：升级 <code>libz-sys</code>、<code>serde_json</code>、<code>serde</code>、<code>rustix</code>，<code>cargo audit</code> 0 漏洞；两项上游未维护告警已在 <code>.cargo/audit.toml</code> 记录。</li>
+                <li>修复 Admin 令牌常量时间比较的长度截断；修复 binlog 复制启动失败却返回成功、DDL 截断按字符而非字节计数的问题。</li>
+                <li>客户端在订阅或拉取收到错误 Ack 时不再静默结束，改为返回错误；<code>Time</code> / <code>DateTime</code> 保留毫秒精度。</li>
+                <li><code>store_buffer_size</code> 为 0 时返回配置错误而非 panic；补齐对应回归测试。</li>
+                <li>396 项单元 / 集成测试全部通过，Clippy 0 警告。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="release-entry reveal">
+            <div class="release-side">
               <span class="release-version">v2.2.1</span>
               <time class="release-date" datetime="2026-11-05">2026-11-05</time>
-              <span class="tag tag-rust">current</span>
+              <span class="tag">site</span>
               <img class="release-pet" src="assets/img/pet-cute-top.svg" alt="小运 · 卖萌" width="46" height="46" loading="lazy">
             </div>
             <div class="release-body">
@@ -250,7 +269,7 @@
         <div class="footer-intro">
           <a class="brand brand--footer" href="index.html" aria-label="Canal Rust 首页">
             <span class="brand-mark"><img src="assets/img/pet-top.svg" alt="" width="40" height="40"></span>
-            <span><span class="brand-name">CANAL RUST</span><span class="brand-sub">数据运河 · v2.2.1</span></span>
+            <span><span class="brand-name">CANAL RUST</span><span class="brand-sub">数据运河 · v2.2.2</span></span>
           </a>
           <p>MySQL binlog 增量订阅 &amp; 消费组件。用 Rust 重写阿里巴巴 Canal，复用同一套 Canal protobuf 协议。</p>
           <p class="footer-license">代码 Apache-2.0 · 视觉资产版权归作者所有</p>

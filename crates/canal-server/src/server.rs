@@ -263,14 +263,14 @@ async fn handle_auth(
     if let Some(ref token) = auth_token {
         let pass_bytes = &auth.password;
         let token_bytes = token.as_bytes();
-        // Constant-time comparison to prevent timing side-channel
-        if pass_bytes.len() != token_bytes.len()
-            || pass_bytes
-                .iter()
-                .zip(token_bytes.iter())
-                .fold(0, |acc, (a, b)| acc | (a ^ b))
-                != 0
-        {
+        // Constant-time comparison including length to prevent timing side-channel
+        let mut diff = pass_bytes.len() ^ token_bytes.len();
+        for i in 0..pass_bytes.len().max(token_bytes.len()) {
+            let a = pass_bytes.get(i).copied().unwrap_or(0);
+            let b = token_bytes.get(i).copied().unwrap_or(0);
+            diff |= (a ^ b) as usize;
+        }
+        if diff != 0 {
             state.auth_error_count += 1;
             warn!("Auth failed for client '{}': bad password", auth.client_id);
             send_ack_err(transport, "authentication failed").await?;

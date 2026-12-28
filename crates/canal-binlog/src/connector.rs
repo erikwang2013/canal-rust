@@ -2,6 +2,19 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 const DDL_SQL_MAX_LEN: usize = 64 * 1024;
 
+/// Truncate oversized DDL to at most `DDL_SQL_MAX_LEN` bytes on a UTF-8 boundary.
+fn truncate_ddl_sql(sql: String) -> String {
+    if sql.len() <= DDL_SQL_MAX_LEN {
+        return sql;
+    }
+    let mut end = DDL_SQL_MAX_LEN;
+    while !sql.is_char_boundary(end) {
+        end -= 1;
+    }
+    warn!("DDL SQL truncated: {} bytes → {} bytes", sql.len(), end);
+    sql[..end].to_string()
+}
+
 use async_trait::async_trait;
 use canal_common::{CanalError, CanalEvent, CanalResult, EventType, LogPosition};
 use mysql_cdc::binlog_client::BinlogClient;
@@ -125,7 +138,7 @@ impl DefaultBinlogConnector {
         options: ReplicaOptions,
         tx: mpsc::Sender<CanalResult<CanalEvent>>,
         cancel: CancellationToken,
-        started: tokio::sync::oneshot::Sender<()>,
+        started: tokio::sync::oneshot::Sender<CanalResult<()>>,
         start_journal: &str,
     ) {
         // mysql_cdc has no TLS implementation, so this connection carries the
@@ -152,17 +165,13 @@ impl DefaultBinlogConnector {
                     "failed to start binlog replication: {:?}",
                     e
                 ));
-                if tx.blocking_send(Err(send_err)).is_err() {
-                    error!("Failed to send binlog connection error: channel closed");
-                    return;
-                }
-                let _ = started.send(());
+                let _ = started.send(Err(send_err));
                 return;
             }
         };
 
         // Signal that we've successfully connected and started replicating
-        let _ = started.send(()); // oneshot — caller may have timed out, that's fine
+        let _ = started.send(Ok(())); // oneshot — caller may have timed out, that's fine
         let mut current_gtid: Option<String> = None;
         // Position of the last event we decoded, for panic diagnostics.
         let mut last_pos: u64 = 0;
@@ -200,6 +209,10 @@ impl DefaultBinlogConnector {
             let (header, event) = match result {
                 Ok(r) => r,
                 Err(e) => {
+                    if cancel.is_cancelled() {
+                        info!("Binlog replication cancelled");
+                        break;
+                    }
                     let stream_err = CanalError::Protocol(format!("binlog stream error: {:?}", e));
                     if tx.blocking_send(Err(stream_err)).is_err() {
                         error!("Binlog stream error: channel closed, stopping replication");
@@ -308,19 +321,7 @@ impl DefaultBinlogConnector {
                     schema_name: q.database_name.clone(),
                     table_name: String::new(),
                     row_change: None,
-                    ddl_sql: {
-                        let sql = q.sql_statement.clone();
-                        if sql.len() > DDL_SQL_MAX_LEN {
-                            warn!(
-                                "DDL SQL truncated: {} bytes → {} bytes",
-                                sql.len(),
-                                DDL_SQL_MAX_LEN
-                            );
-                            Some(sql.chars().take(DDL_SQL_MAX_LEN).collect())
-                        } else {
-                            Some(sql)
-                        }
-                    },
+                    ddl_sql: Some(truncate_ddl_sql(q.sql_statement.clone())),
                     gtid: gtid.map(|s| s.to_string()),
                     raw_bytes: vec![],
                 };
@@ -531,7 +532,7 @@ impl BinlogConnector for DefaultBinlogConnector {
         self.current_pos = Some(pos.clone());
         self.running.store(true, Ordering::Release);
 
-        let (started_tx, started_rx) = tokio::sync::oneshot::channel();
+        let (started_tx, started_rx) = tokio::sync::oneshot::channel::<CanalResult<()>>();
 
         let journal_name = pos.journal_name.clone();
         let replication_handle = tokio::task::spawn_blocking(move || {
@@ -563,13 +564,21 @@ impl BinlogConnector for DefaultBinlogConnector {
             };
 
         match started_result {
-            Ok(()) => self.connected.store(true, Ordering::Release),
+            Ok(Ok(())) => {
+                self.connected.store(true, Ordering::Release);
+                Ok(())
+            }
+            Ok(Err(e)) => {
+                self.running.store(false, Ordering::Release);
+                Err(e)
+            }
             Err(_) => {
                 self.running.store(false, Ordering::Release);
+                Err(CanalError::BinlogConnection(
+                    "replication thread exited before signalling readiness".into(),
+                ))
             }
         }
-
-        Ok(())
     }
 
     /// Take the receiver end of the event channel.
@@ -665,6 +674,39 @@ mod tests {
             matches!(next_or_panic(&mut it), NextOutcome::Done),
             "expected Done after the last item"
         );
+    }
+
+    #[test]
+    fn truncate_ddl_sql_respects_byte_cap_and_char_boundary() {
+        let ascii = "a".repeat(DDL_SQL_MAX_LEN + 10);
+        let out = truncate_ddl_sql(ascii);
+        assert_eq!(out.len(), DDL_SQL_MAX_LEN);
+
+        // 3-byte chars: 65536 is not a char boundary; must back off to 65535.
+        let wide = "中".repeat(DDL_SQL_MAX_LEN / 3 + 5);
+        assert!(wide.len() > DDL_SQL_MAX_LEN);
+        let out = truncate_ddl_sql(wide);
+        assert!(out.len() <= DDL_SQL_MAX_LEN);
+        assert!(out.is_char_boundary(out.len()));
+
+        let short = "CREATE TABLE t (id INT)".to_string();
+        assert_eq!(truncate_ddl_sql(short.clone()), short);
+    }
+
+    #[tokio::test]
+    async fn connect_returns_err_when_replication_cannot_start() {
+        // Bind then drop to get a port that refuses connections.
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        drop(listener);
+        let (mut connector, _rx) = DefaultBinlogConnector::new("127.0.0.1", port, "u", "p", 1)
+            .unwrap()
+            .with_channel();
+        let pos = LogPosition::new("mysql-bin.000001", 4);
+        let err = connector.connect(&pos).await.unwrap_err();
+        assert!(matches!(err, CanalError::BinlogConnection(_)), "{err:?}");
+        assert!(!connector.connected.load(Ordering::Acquire));
+        assert!(!connector.running.load(Ordering::Acquire));
     }
 
     #[test]

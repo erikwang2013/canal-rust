@@ -138,11 +138,11 @@ fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
     // Constant-time comparison — no early return on length mismatch,
     // always runs the full XOR fold to avoid timing side-channel
     let max_len = a.len().max(b.len());
-    let mut acc: u16 = (a.len() ^ b.len()) as u16;
+    let mut acc: usize = a.len() ^ b.len();
     for i in 0..max_len {
         let x = a.get(i).copied().unwrap_or(0);
         let y = b.get(i).copied().unwrap_or(0);
-        acc |= (x ^ y) as u16;
+        acc |= (x ^ y) as usize;
     }
     acc == 0
 }
@@ -321,6 +321,19 @@ mod tests {
             started_at: Instant::now(),
             admin_token: token,
         }
+    }
+
+    #[test]
+    fn constant_time_eq_rejects_length_difference_of_65536() {
+        // The old u16 length accumulator truncated 65536 to 0, so an all-zero
+        // 64 KiB token compared equal to the empty token.
+        let zeros = vec![0u8; 65536];
+        assert!(!constant_time_eq(&zeros, &[]));
+        assert!(!constant_time_eq(&[], &zeros));
+        assert!(!constant_time_eq(&vec![1u8; 65536], &[]));
+        assert!(constant_time_eq(b"secret", b"secret"));
+        assert!(!constant_time_eq(b"secret", b"secreT"));
+        assert!(!constant_time_eq(b"secret", b"secret1"));
     }
     #[tokio::test]
     async fn test_pet_svg_is_served_as_svg() {

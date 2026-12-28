@@ -52,9 +52,9 @@ There is exactly one vector original: [`crates/canal-common/assets/canal-pet.svg
 | Location | Form |
 |----------|------|
 | `crates/canal-common/src/pet.rs` | Single source of truth: `PET_NAME` · `CANAL_CRAB` (ASCII) · `PET_SVG` (embedded vector) · `banner()` |
-| `canal --help` | Prints the ASCII crab in the welcome text |
-| `canal pet` | Its own subcommand: prints the crab and tells you where it lives |
-| `canal server` startup | Reports for duty in the startup log |
+| `canal-rust --help` | Prints the ASCII crab in the welcome text |
+| `canal-rust pet` | Its own subcommand: prints the crab and tells you where it lives |
+| `canal-rust server` startup | Reports for duty in the startup log |
 | Admin API `GET /` | Open the admin port in a browser: the crab plus version / uptime / instance count |
 | Admin API `GET /pet.svg` | Serves the vector original as `image/svg+xml` |
 
@@ -289,7 +289,7 @@ canal-rust/
 │   │   └── src/lib.rs
 │   ├── canal-prometheus/           # Prometheus metrics endpoint
 │   │   └── src/metrics_server.rs
-│   └── canal-cli/                  # CLI entry point (server / dump)
+│   └── canal-cli/                  # CLI entry point (server / dump / pet)
 │       └── src/ {main, lib}.rs     # lib.rs holds CLI defs, config loading, mascot
 ├── docs/
 │   ├── assets/                     # Images
@@ -310,11 +310,11 @@ canal-rust/
 | Metric | Value |
 |--------|-------|
 | Crates | 14 |
-| Lines of Rust (source) | ~8,400 |
-| Lines of Rust (tests) | ~3,900 |
-| Unit / integration tests | 390 (all passing) |
+| Lines of Rust (source) | ~7,700 |
+| Lines of Rust (tests) | ~5,100 |
+| Unit / integration tests | 396 (all passing) |
 | Proto definitions | 2 |
-| Version | v2.2.1 |
+| Version | v2.2.2 |
 | Clippy warnings | 0 |
 | License | Apache-2.0 |
 

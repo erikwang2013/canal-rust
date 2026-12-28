@@ -87,7 +87,7 @@ def main():
     # Home pages first, then Chinese/English pages.
     order = {'index.html': 0, 'index.en.html': 1}
     docs.sort(key=lambda d: (order.get(d['url'], 2), d['url']))
-    payload = {'generated': '2026-10-28', 'docs': docs}
+    payload = {'generated': '2026-12-29', 'docs': docs}
     (SITE / 'search-index.json').write_text(
         json.dumps(payload, ensure_ascii=False, indent=1) + '\n',
         encoding='utf-8',

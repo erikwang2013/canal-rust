@@ -3,7 +3,7 @@ members = ["crates/*"]
 resolver = "2"
 
 [workspace.package]
-version = "2.2.1"
+version = "2.2.2"
 edition = "2021"
 # Dependencies in Cargo.lock (clap, getrandom, ...) use edition 2024, so 1.85 is the
 # real floor. Declared here so cargo fails fast instead of surfacing a confusing
@@ -39,16 +39,16 @@ dashmap = "5"
 rustc-hash = "1"
 
 # Internal crates: path for local builds, version is required by `cargo publish`.
-canal-admin = { path = "crates/canal-admin", version = "2.2.1" }
-canal-binlog = { path = "crates/canal-binlog", version = "2.2.1" }
-canal-client = { path = "crates/canal-client", version = "2.2.1" }
-canal-common = { path = "crates/canal-common", version = "2.2.1" }
-canal-connector = { path = "crates/canal-connector", version = "2.2.1" }
-canal-filter = { path = "crates/canal-filter", version = "2.2.1" }
-canal-instance = { path = "crates/canal-instance", version = "2.2.1" }
-canal-meta = { path = "crates/canal-meta", version = "2.2.1" }
-canal-prometheus = { path = "crates/canal-prometheus", version = "2.2.1" }
-canal-proto = { path = "crates/canal-proto", version = "2.2.1" }
-canal-server = { path = "crates/canal-server", version = "2.2.1" }
-canal-sink = { path = "crates/canal-sink", version = "2.2.1" }
-canal-store = { path = "crates/canal-store", version = "2.2.1" }
+canal-admin = { path = "crates/canal-admin", version = "2.2.2" }
+canal-binlog = { path = "crates/canal-binlog", version = "2.2.2" }
+canal-client = { path = "crates/canal-client", version = "2.2.2" }
+canal-common = { path = "crates/canal-common", version = "2.2.2" }
+canal-connector = { path = "crates/canal-connector", version = "2.2.2" }
+canal-filter = { path = "crates/canal-filter", version = "2.2.2" }
+canal-instance = { path = "crates/canal-instance", version = "2.2.2" }
+canal-meta = { path = "crates/canal-meta", version = "2.2.2" }
+canal-prometheus = { path = "crates/canal-prometheus", version = "2.2.2" }
+canal-proto = { path = "crates/canal-proto", version = "2.2.2" }
+canal-server = { path = "crates/canal-server", version = "2.2.2" }
+canal-sink = { path = "crates/canal-sink", version = "2.2.2" }
+canal-store = { path = "crates/canal-store", version = "2.2.2" }

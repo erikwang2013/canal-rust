@@ -1,0 +1,11 @@
+# Advisories accepted for v2.2.2 (no fixed upstream release available).
+# Re-evaluate when replacing the corresponding dependencies.
+[advisories]
+ignore = [
+    # unmaintained: chrono is used only for timestamps in canal-meta and
+    # canal-server session bookkeeping; no known vulnerability.
+    "RUSTSEC-2026-0543",
+    # unmaintained: unsafe-libyaml is pulled transitively by serde_yaml 0.9
+    # in canal-cli config loading; serde_yaml itself is archived upstream.
+    "RUSTSEC-2024-0449",
+]
