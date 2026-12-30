@@ -1,0 +1,27 @@
+# Canal Rust
+
+> Canal Rust：用 Rust 重写阿里巴巴 Canal。模拟 MySQL slave 解析 binlog，通过 Canal protobuf 协议把变更事件送往下游。14 个 crate，396 项测试。
+> Canal Rust is a Rust rewrite of Alibaba Canal. It emulates a MySQL slave, parses binlog and delivers change events over the Canal protobuf protocol. 14 crates, 396 tests.
+
+- URL: https://package.erik.xyz/canal/
+- Languages: zh-CN, en
+- Author: erik (https://erik.xyz)
+- Sitemap: https://package.erik.xyz/canal/sitemap.xml
+
+## 中文页面
+
+- [Canal Rust · MySQL binlog 增量订阅与消费](https://package.erik.xyz/canal/): Canal Rust：用 Rust 重写阿里巴巴 Canal。模拟 MySQL slave 解析 binlog，通过 Canal protobuf 协议把变更事件送往下游。14 个 crate，396 项测试。
+- [项目介绍 · Canal Rust](https://package.erik.xyz/canal/about.html): Canal Rust 项目介绍：用 Rust 重写阿里巴巴 Canal，14 个 crate 覆盖接入、解析、过滤、存储、输出与消费确认，保持 Canal wire protocol 兼容。
+- [版本日志 · Canal Rust](https://package.erik.xyz/canal/changelog.html): Canal Rust 版本日志：从 v1.0.0 第一期到 v2.2.2 安全依赖更新与修复，记录每个版本的变更与修复。
+- [功能迭代 · Canal Rust](https://package.erik.xyz/canal/features.html): Canal Rust 的 14 项能力与迭代路线：binlog 解析、协议兼容、正则过滤、环形缓冲、Kafka、多实例、Prometheus 与 Admin API。
+- [安装文档 · Canal Rust](https://package.erik.xyz/canal/install.html): Canal Rust 安装文档：环境要求、protoc 安装、构建、MySQL 配置、canal.yaml、启动、Docker 部署与故障排查。
+- [使用说明 · Canal Rust](https://package.erik.xyz/canal/usage.html): Canal Rust 使用说明：Rust 客户端连接、CLI 子命令、Kafka 同步、多实例部署、Prometheus 指标与 Admin API。
+
+## English pages
+
+- [Canal Rust · MySQL binlog subscription & consumption](https://package.erik.xyz/canal/index.en.html): Canal Rust is a Rust rewrite of Alibaba Canal. It emulates a MySQL slave, parses binlog and delivers change events over the Canal protobuf protocol. 14 crates, 396 tests.
+- [About · Canal Rust](https://package.erik.xyz/canal/about.en.html): About Canal Rust: a Rust rewrite of Alibaba Canal with 14 crates covering ingest, parsing, filtering, storage, egress and acknowledgement while staying wire-compatible.
+- [Changelog · Canal Rust](https://package.erik.xyz/canal/changelog.en.html): Canal Rust changelog from v1.0.0 phase one to v2.2.2 security updates and fixes, with each release and fix.
+- [Features & iteration · Canal Rust](https://package.erik.xyz/canal/features.en.html): Canal Rust capabilities and iteration: binlog parsing, protocol compatibility, regex filtering, ring buffer, Kafka, multi-instance, Prometheus and Admin API.
+- [Installation · Canal Rust](https://package.erik.xyz/canal/install.en.html): Canal Rust installation: prerequisites, protoc, build, MySQL configuration, canal.yaml, start, Docker and troubleshooting.
+- [Usage · Canal Rust](https://package.erik.xyz/canal/usage.en.html): Canal Rust usage: Rust client, CLI, Kafka, multi-instance deployment, Prometheus metrics and Admin API.
